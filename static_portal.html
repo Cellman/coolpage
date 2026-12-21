@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌐 Link Portal</title>
+    <style>
+        /* Dark Mode - Fully Responsive CSS */
+        :root {
+            --primary-color: #5c6bc0; /* Modern Purple */
+            --secondary-color: #90a4ae;
+            --text-color: #e0e0e0; /* Light text */
+            --bg-color: #1e1e2e; /* Deep dark background */
+            --tab-bg: #282a36; /* Dark tab background */
+            --card-bg: #2f3138; /* Card background */
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 10px; /* Reduced padding for mobile space */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            width: 100%; /* Use full width on small screens */
+            max-width: 950px;
+            background: var(--card-bg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            overflow: hidden;
+            min-height: 70vh; /* Ensure it looks good on mobile */
+        }
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-top: 15px;
+            padding: 15px 20px 10px; /* Padding for mobile titles */
+            font-size: 2em;
+        }
+        /* Tab Styling */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #44475a;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            justify-content: space-around;
+            overflow-x: auto; /* Allows horizontal scrolling on small screens */
+            white-space: nowrap; /* Keeps tabs on one line if space allows */
+        }
+        .tab-button {
+            padding: 15px 18px; /* Adjusted padding for touch */
+            border: none;
+            background-color: var(--tab-bg);
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s, color 0.3s;
+            flex-grow: 1;
+            min-width: 150px; /* Minimum width for tabs */
+            text-align: center;
+            color: #bd93f9;
+        }
+        .tab-button:hover {
+            background-color: #3c3d48;
+        }
+        .tab-button.active {
+            background-color: var(--card-bg);
+            border-bottom: 2px solid var(--primary-color);
+            font-weight: 700;
+            color: white;
+        }
+        /* Tab Content Styling */
+        .tab-content {
+            padding: 20px;
+        }
+        .logo-grid {
+            display: grid;
+            /* Redefined grid: 2 columns on tablet, auto-fit on mobile */
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+            gap: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .logo-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-color);
+            padding: 15px 10px;
+            border-radius: 10px;
+            transition: transform 0.3s, background-color 0.3s;
+            background-color: var(--card-bg);
+            border: 1px solid #44475a;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        .logo-button:hover {
+            transform: translateY(-5px) scale(1.02);
+            background-color: #44475a;
+            box-shadow: 0 6px 15px rgba(92, 107, 192, 0.4);
+        }
+        /* Placeholder Logo styling */
+        .logo-placeholder {
+            width: 85px; /* Slightly smaller */
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: white;
+            border-radius: 5px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Specific logo color approximations */
+        .logo-google .logo-placeholder { background-color: #db4437; }
+        .logo-bing .logo-placeholder { background-color: #0078d4; }
+        .logo-duckduckgo .logo-placeholder { background-color: #38790f; }
+        .logo-wikipedia .logo-placeholder { background-color: #007396; }
+        .logo-youtube .logo-placeholder { background-color: #ff0000; }
+        .logo-vimeo .logo-placeholder { background-color: #3399cc; }
+        .logo-cnn .logo-placeholder { background-color: #CC0000; }
+        .logo-bbc .logo-placeholder { background-color: #000000; }
+        .logo-nytimes .logo-placeholder { background-color: #d6336c; }
+        .logo-rfi .logo-placeholder { background-color: #e87322; /* Orange/Red for RFI */ } 
+
+        /* Responsiveness adjustments for smaller screens (Mobile First refinement) */
+        @media (max-width: 600px) {
+            body {
+                padding: 5px;
+            }
+            h1 {
+                font-size: 1.8em;
+                padding: 10px;
+            }
+            .tabs {
+                flex-direction: column;
+                border-bottom-width: 1px; /* Lighter border when stacked */
+            }
+            .tab-button {
+                padding: 12px 15px;
+                min-width: auto; /* Allow it to shrink more easily */
+            }
+            .logo-grid {
+                 /* Force one column on very small screens for readability */
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .logo-button {
+                padding: 15px 10px;
+            }
+        }
+    </style>
+</head>
+<body id="portal-body">
+    <div class="container">
+        <h1 id="portal-header">🌐 Link Portal</h1>
+
+        <!-- Main Tabs Navigation (Search, Video, News, Wiki) -->
+        <ul class="tabs" id="tabs-nav">
+            <li><button class="tab-button active" id="tab-Search" onclick="openTab(event, 'Search')">🔍 Search Engines</button></li>
+            <li><button class="tab-button" id="tab-Wiki" onclick="openTab(event, 'Wiki')">📚 Wikis</button></li>
+            <li><button class="tab-button" id="tab-Video" onclick="openTab(event, 'Video')">🎬 Video Sites</button></li>
+            <li><button class="tab-button" id="tab-News" onclick="openTab(event, 'News')">📰 News Sites</button></li>
+        </ul >
+
+        <!-- Tab Content Containers -->
+        <div id="Search" class="tab-content" style="display:block;">
+            <div class="logo-grid">
+                <a href="https://www.google.com" class="logo-button logo-google">
+                    <div class="logo-placeholder">Google</div>
+                    <span>Google</span
+                </a>
+                <a href="https://www.bing.com" class="logo-button logo-bing">
+                    <div class="logo-placeholder">Bing</div>
+                    <span>Bing</span>
+                </a>
+                <a href="https://duckduckgo.com" class="logo-button logo-duckduckgo">
+                    <div class="logo-placeholder">DDG</div>
+                    <span>DuckDuckGo</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Wiki Content (Nested Tabs) -->
+        <div id="Wiki" class="tab-content" style="display:none;">
+            <div class="tabs" id="wiki-subtabs">
+                <li><button class="tab-button active" onclick="openWikiSubTab(event, 'en')">🇬🇧 English</button></li>
+                <li><button class="tab-button" onclick="openWikiSubTab(event, 'fr')">🇫🇷 French</button></li>
+            </div>
+            
+            <!-- Wiki Content: English -->
+            <div id="Wiki_en" class="tab-content" style="display:block;">
+                <div class="logo-grid">
+                    <a href="https://en.wikipedia.org/" class="logo-button logo-wikipedia">
+                        <div class="logo-placeholder">Wiki</div>
+                        <span>Wikipedia (EN)</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Wiki Content: French -->
+            <div id="Wiki_fr" class="tab-content" style="display:none;">
+                <div class="logo-grid">
+                    <a href="https://fr.wikipedia.org/" class="logo-button logo-wikipedia">
+                        <div class="logo-placeholder">Wiki</div>
+                        <span>Wikipedia (FR)</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Content -->
+        <div id="Video" class="tab-content" style="display:none;">
+            <div class="logo-grid">
+                <a href="https://www.youtube.com/" class="logo-button logo-youtube">
+                    <div class="logo-placeholder">YT</div>
+                    <span>YouTube</span>
+                </a>
+                <a href="https://vimeo.com/" class="logo-button logo-vimeo">
+                    <div class="logo-placeholder">Vimeo</div>
+                    <span>Vimeo</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- News Content (Nested Tabs) -->
+        <div id="News" class="tab-content" style="display:none;">
+            <div class="tabs" id="news-subtabs">
+                <li><button class="tab-button active" onclick="openNewsSubTab(event, 'en')">🇬🇧 English</button></li>
+                <li><button class="tab-button" onclick="openNewsSubTab(event, 'fr')">🇫🇷 French</button></li>
+            </div>
+            
+            <!-- News Content: English -->
+            <div id="News_en" class="tab-content" style="display:block;">
+                <div class="logo-grid">
+                    <a href="https://www.cnn.com/" class="logo-button logo-cnn">
+                        <div class="logo-placeholder">CNN</div>
+                        <span>CNN</span>
+                    </a>
+                    <a href="https://www.bbc.com/" class="logo-button logo-bbc">
+                        <div class="logo-placeholder">BBC</div>
+                        <span>BBC</span>
+                    </a>
+                    <a href="https://www.nytimes.com/" class="logo-button logo-nytimes">
+                        <div class="logo-placeholder">NYT</div>
+                        <span>New York Times</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- News Content: French (Quebec focus) -->
+            <div id="News_fr" class="tab-content" style="display:none;">
+                <div class="logo-grid">
+                    <a href="https://ici.radio-canada.ca/regions/quebec/en-continu" class="logo-button logo-cnn">
+                        <div class="logo-placeholder">RC</div>
+                        <span>Radio-Canada (QC)</span>
+                    </a>
+                    <a href="https://www.lapresse.ca/" class="logo-button logo-bbc">
+                        <div class="logo-placeholder">LP</div>
+                        <span>La Presse (QC)</span>
+                    </a>
+                    <a href="https://www.journaldequebec.com/" class="logo-button logo-rfi">
+                        <div class="logo-placeholder">JDQ</div>
+                        <span>Journal de Québec</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        // 1. Main Tab Function (Handles Search, Wiki, Video, News containers)
+        // ===================================================================
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+
+            tablinks = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        // ===================================================================
+        // 2. Wiki Subtab Function (Handles English/French Wiki content)
+        // ===================================================================
+        function openWikiSubTab(evt, language) {
+            var i, subtabcontent, subtablinks;
+            
+            // Hide all sub-content divs within the Wiki tab
+            subtabcontent = document.querySelectorAll("#Wiki .tab-content");
+            for (i = 0; i < subtabcontent.length; i++) {
+                subtabcontent[i].style.display = "none";
+            }
+
+            // Deactivate all sub-buttons
+            subtablinks = document.querySelectorAll("#wiki-subtabs .tab-button");
+            for (i = 0; i < subtablinks.length; i++) {
+                subtablinks[i].className = subtablinks[i].className.replace(" active", "");
+            }
+
+            // Show the selected sub-content and activate the button
+            document.getElementById("Wiki_" + language).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        // ===================================================================
+        // 3. News Subtab Function (Handles English/French News content)
+        // ===================================================================
+        function openNewsSubTab(evt, language) {
+            var i, subtabcontent, subtablinks;
+            
+            // Hide all sub-content divs within the News tab
+            subtabcontent = document.querySelectorAll("#News .tab-content");
+            for (i = 0; i < subtabcontent.length; i++) {
+                subtabcontent[i].style.display = "none";
+            }
+
+            // Deactivate all sub-buttons
+            subtablinks = document.querySelectorAll("#news-subtabs .tab-button");
+            for (i = 0; i < subtablinks.length; i++) {
+                subtablinks[i].className = subtablinks[i].className.replace(" active", "");
+            }
+
+            // Show the selected sub-content and activate the button
+            document.getElementById("News_" + language).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        // Initialize the first tab to be visible on load
+        document.addEventListener('DOMContentLoaded', (event) => {
+            var firstTab = document.querySelector('.tab-button');
+            if (firstTab) {
+                firstTab.click();
+            }
+        });
+    </script>
+</body >
+</html>
